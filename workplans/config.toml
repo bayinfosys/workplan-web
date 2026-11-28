@@ -1,7 +1,7 @@
 # workplan configuration. Environment variables override each value
 # (see the workplan README); API keys come from the environment only.
 
-parent = "main"      # the branch workplans start from and merge into
+parent = "master"      # the branch workplans start from and merge into
 remote = "origin"      # the remote publish pushes to
 
 [llm]
