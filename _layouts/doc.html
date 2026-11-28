@@ -1,0 +1,20 @@
+---
+layout: base
+---
+<main class="py-5 section-light">
+  <div class="container">
+    <div class="doc-layout">
+
+      {% include doc-nav.html %}
+
+      <article class="doc-content">
+        <h1>{{ page.title }}</h1>
+        {{ content }}
+        <p class="prose__meta">
+          <a href="https://github.com/bayinfosys/workplan/blob/master/{{ page.path }}">Source of this page on GitHub</a>
+        </p>
+      </article>
+
+    </div>
+  </div>
+</main>

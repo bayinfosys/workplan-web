@@ -1,0 +1,18 @@
+- title: Documents
+  links:
+    - { text: Overview, url: / }
+    - { text: Getting started, url: /getting-started.html }
+    - { text: Protocol, url: /protocol.html }
+    - { text: Changelog, url: /changelog.html }
+
+- title: Project
+  links:
+    - { text: GitHub, url: "https://github.com/bayinfosys/workplan" }
+    - { text: PyPI, url: "https://pypi.org/project/workplan/" }
+    - { text: Licence, url: "https://github.com/bayinfosys/workplan/blob/master/LICENSE" }
+
+- title: Bay Information Systems
+  links:
+    - { text: bayis.co.uk, url: "https://www.bayis.co.uk/" }
+    - { text: Substack, url: "https://bayinformationsystems.substack.com/" }
+    - { text: Clientlog, url: "https://www.clientlog.bayis.co.uk/" }

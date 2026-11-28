@@ -1,0 +1,28 @@
+---
+layout: base
+---
+<header class="text-center py-5 section-dark">
+  <p class="logo-banner">workplan</p>
+  <h1 class="h3 mt-3" style="color: var(--light-bg);">{{ site.description }}</h1>
+  <p class="mt-4">
+    <a class="btn btn-custom" href="{{ '/getting-started.html' | relative_url }}">Getting started</a>
+    <a class="btn btn-custom ms-2" href="{{ '/protocol.html' | relative_url }}">Protocol</a>
+  </p>
+</header>
+
+<main class="py-5 section-light">
+  <div class="container">
+    <div class="doc-layout">
+
+      {% include doc-nav.html %}
+
+      <article class="doc-content">
+        {{ content }}
+        <p class="prose__meta">
+          <a href="https://github.com/bayinfosys/workplan/blob/master/{{ page.path }}">Source of this page on GitHub</a>
+        </p>
+      </article>
+
+    </div>
+  </div>
+</main>

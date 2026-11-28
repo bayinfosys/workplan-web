@@ -1,0 +1,12 @@
+<!-- _includes/doc-nav.html: the pages with a nav_order, in that order -->
+{%- assign docs = site.pages | where_exp: "p", "p.nav_order != nil" | sort: "nav_order" -%}
+<nav class="doc-nav" aria-label="Documents">
+  <p class="doc-nav__title">Documents</p>
+  <ul>
+    {%- for d in docs %}
+    <li>
+      <a href="{{ d.url | relative_url }}"{% if d.url == page.url %} aria-current="page"{% endif %}>{{ d.nav_title | default: d.title }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+</nav>

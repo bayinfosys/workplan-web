@@ -1,0 +1,18 @@
+<!-- _includes/footer.html -->
+<footer class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      {%- for column in site.data.footer %}
+      <div class="col-6 col-md-3">
+        <p class="fw-semibold mb-2">{{ column.title }}</p>
+        <ul class="list-unstyled">
+          {%- for link in column.links %}
+          <li><a href="{{ link.url }}">{{ link.text }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+    <p class="mt-4 mb-0 text-center">&copy; {{ 'now' | date: "%Y" }} workplan / Bay Information Systems</p>
+  </div>
+</footer>

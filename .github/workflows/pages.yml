@@ -1,0 +1,76 @@
+name: pages
+
+# Builds workplan.bayis.co.uk with GitHub Pages' own Jekyll build. The
+# documents are not in this repository: every build checks out
+# README.md, GETTING_STARTED.md, PROTOCOL.md, CHANGELOG.md and LICENSE
+# from bayinfosys/workplan master into the site root, so the site shows
+# the documents as they stand on master.
+#
+# Rebuilds on a push here, daily, and by hand.
+#
+# One-time settings: Settings, Pages, Source: GitHub Actions; custom
+# domain workplan.bayis.co.uk.
+
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check out the workplan documents
+        uses: actions/checkout@v5
+        with:
+          repository: bayinfosys/workplan
+          ref: master
+          path: _workplan
+          sparse-checkout: |
+            README.md
+            GETTING_STARTED.md
+            PROTOCOL.md
+            CHANGELOG.md
+            LICENSE
+          sparse-checkout-cone-mode: false
+
+      # The documents sit at the site root, so their links to one another
+      # resolve as written: GitHub Pages' default plugins turn links to
+      # .md files into links to their pages (jekyll-relative-links).
+      - name: Add the documents to the site
+        run: |
+          cd _workplan
+          mv README.md GETTING_STARTED.md PROTOCOL.md CHANGELOG.md LICENSE ..
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: .
+          destination: ./_site
+
+      - uses: actions/upload-pages-artifact@v4
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
