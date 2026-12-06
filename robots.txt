@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /board/
 
 Sitemap: https://workplan.bayis.co.uk/sitemap.xml

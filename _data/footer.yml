@@ -4,6 +4,7 @@
     - { text: Getting started, url: /getting-started.html }
     - { text: Protocol, url: /protocol.html }
     - { text: Changelog, url: /changelog.html }
+    - { text: Projects, url: /projects.html }
 
 - title: Project
   links:

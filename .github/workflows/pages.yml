@@ -4,7 +4,8 @@ name: pages
 # documents are not in this repository: every build checks out
 # README.md, GETTING_STARTED.md, PROTOCOL.md, CHANGELOG.md and LICENSE
 # from bayinfosys/workplan master into the site root, so the site shows
-# the documents as they stand on master.
+# the documents as they stand on master. It also checks out the page
+# in src/workplan/web/ and serves it, unchanged, at /board/.
 #
 # Rebuilds on a push here, daily, and by hand.
 #
@@ -43,6 +44,7 @@ jobs:
             PROTOCOL.md
             CHANGELOG.md
             LICENSE
+            src/workplan/web/
           sparse-checkout-cone-mode: false
 
       # The documents sit at the site root, so their links to one another
@@ -52,6 +54,12 @@ jobs:
         run: |
           cd _workplan
           mv README.md GETTING_STARTED.md PROTOCOL.md CHANGELOG.md LICENSE ..
+
+      # The page's files carry no front matter, so Jekyll copies them as
+      # they are. The address names the provider: /board/?host=github.com
+      # &repo=OWNER/NAME reads a public repository from the browser.
+      - name: Add the board to the site
+        run: mv _workplan/src/workplan/web board
 
       - uses: actions/configure-pages@v5
 

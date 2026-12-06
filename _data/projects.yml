@@ -1,0 +1,14 @@
+# The projects that follow the workplan protocol, each read on its board
+# at /board/?host=github.com&repo=<repo>.
+
+- name: workplan
+  repo: bayinfosys/workplan
+  line: The protocol and command-line tool this site documents.
+
+- name: wardmap
+  repo: bayinfosys/wardmap
+  line: Published data about Wales, explored ward by ward.
+
+- name: marigold
+  repo: bayinfosys/marigold
+  line: A package manager and runtime for local AI applications.
