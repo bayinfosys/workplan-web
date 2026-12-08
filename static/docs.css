@@ -167,6 +167,20 @@
 
 .doc-content td code, .prose td code { white-space: nowrap; }
 
+/* -- images --------------------------------------------------------------- */
+
+/* Screenshots are wider than the column: each scales to its width and
+   keeps its proportions. */
+.doc-content img, .prose img {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--doc-rule);
+  border-radius: 4px;
+  margin: 0 0 1.25rem;
+}
+
 /* -- post meta ------------------------------------------------------------ */
 
 .prose__meta {
