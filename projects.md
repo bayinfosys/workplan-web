@@ -14,10 +14,16 @@ repository's workplans, tasks, diffs and backlog from GitHub in the
 browser, as they stand on its parent branch.
 
 {% for p in site.data.projects %}
-## {{ p.name }}
+{%- assign page_url = '/projects/' | append: p.name | append: '/' | relative_url -%}
+{%- assign slug = p.repo | replace: '/', '-' -%}
+{%- assign card = '/cards/' | append: slug | append: '.png' -%}
+{%- assign built = site.static_files | where: "path", card %}
+## [{{ p.name }}]({{ page_url }})
 
 {{ p.line }}
-
+{% if built.size > 0 %}
+[![The workplan board of {{ p.repo }}]({{ card | relative_url }})]({{ page_url }})
+{% endif %}
 [Board]({{ '/board/' | relative_url }}?host=github.com&repo={{ p.repo }}) |
 [Repository](https://github.com/{{ p.repo }})
 {% endfor %}

@@ -5,6 +5,13 @@ description: >-
 url: https://workplan.bayis.co.uk
 baseurl: ""
 
+# The preview image of a page with no og_image of its own: workplan's
+# board card, made at build time by _build/cards.py.
+og_image: /cards/bayinfosys-workplan.png
+og_image_alt: >-
+  The workplan board of bayinfosys/workplan: its backlog, the workplans
+  in progress and those merged
+
 plugins:
   - jekyll-sitemap
 

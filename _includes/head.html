@@ -16,7 +16,26 @@
 <meta property="og:description" content="{{ description | escape }}">
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:locale" content="en_GB">
-<meta name="twitter:card" content="summary">
+{%- assign og_image = page.og_image | default: site.og_image | absolute_url -%}
+{%- assign og_image_alt = page.og_image_alt | default: site.og_image_alt | strip_newlines | strip %}
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ og_image_alt | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ og_image }}">
+<meta name="twitter:image:alt" content="{{ og_image_alt | escape }}">
+{%- if page.layout == "home" %}
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareSourceCode",
+ "name": {{ site.title | jsonify }}, "description": {{ description | jsonify }},
+ "url": {{ site.url | jsonify }},
+ "codeRepository": "https://github.com/bayinfosys/workplan",
+ "programmingLanguage": "Python",
+ "license": "https://github.com/bayinfosys/workplan/blob/master/LICENSE"}
+</script>
+{%- endif %}
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
