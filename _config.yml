@@ -33,6 +33,10 @@ defaults:
     values: { layout: doc, permalink: /reference.html, nav_order: 4 }
   - scope: { path: "CHANGELOG.md" }
     values: { layout: doc, permalink: /changelog.html, nav_order: 5 }
+  # The board says noindex; its files, copied from workplan, carry no
+  # front matter.
+  - scope: { path: "board" }
+    values: { sitemap: false }
 
 exclude:
   - workplans
