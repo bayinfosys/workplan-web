@@ -2,7 +2,7 @@
 layout: doc
 title: Projects
 permalink: /projects.html
-nav_order: 5
+nav_order: 6
 description: >-
   Projects planned with workplan, each with its board: the workplans,
   tasks and backlog, read from the repository.

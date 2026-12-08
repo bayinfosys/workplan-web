@@ -2,8 +2,8 @@ name: pages
 
 # Builds workplan.bayis.co.uk with GitHub Pages' own Jekyll build. The
 # documents are not in this repository: every build checks out
-# README.md, GETTING_STARTED.md, PROTOCOL.md, CHANGELOG.md and LICENSE
-# from bayinfosys/workplan master into the site root, so the site shows
+# README.md, GETTING_STARTED.md, PROTOCOL.md, REFERENCE.md, CHANGELOG.md
+# and LICENSE from bayinfosys/workplan master into the site root, so the site shows
 # the documents as they stand on master. It also checks out the page
 # in src/workplan/web/ and serves it, unchanged, at /board/.
 #
@@ -42,6 +42,7 @@ jobs:
             README.md
             GETTING_STARTED.md
             PROTOCOL.md
+            REFERENCE.md
             CHANGELOG.md
             LICENSE
             src/workplan/web/
@@ -53,7 +54,7 @@ jobs:
       - name: Add the documents to the site
         run: |
           cd _workplan
-          mv README.md GETTING_STARTED.md PROTOCOL.md CHANGELOG.md LICENSE ..
+          mv README.md GETTING_STARTED.md PROTOCOL.md REFERENCE.md CHANGELOG.md LICENSE ..
 
       # The page's files carry no front matter, so Jekyll copies them as
       # they are. The address names the provider: /board/?host=github.com

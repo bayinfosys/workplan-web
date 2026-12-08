@@ -1,14 +1,14 @@
 title: workplan
 description: >-
-  Plan and record development work in git, for agent-driven and
-  AI-assisted development.
+  A git-native tool for planning, dispatching and reviewing work, for
+  AI-assisted development with human oversight.
 url: https://workplan.bayis.co.uk
 baseurl: ""
 
 plugins:
   - jekyll-sitemap
 
-# The four documents are checked out from bayinfosys/workplan master at
+# The five documents are checked out from bayinfosys/workplan master at
 # build time (.github/workflows/pages.yml) and carry no front matter.
 # Each title is the document's first heading, removed from the content
 # because the layouts print it.
@@ -22,8 +22,10 @@ defaults:
     values: { layout: doc, permalink: /getting-started.html, nav_order: 2 }
   - scope: { path: "PROTOCOL.md" }
     values: { layout: doc, permalink: /protocol.html, nav_order: 3 }
+  - scope: { path: "REFERENCE.md" }
+    values: { layout: doc, permalink: /reference.html, nav_order: 4 }
   - scope: { path: "CHANGELOG.md" }
-    values: { layout: doc, permalink: /changelog.html, nav_order: 4 }
+    values: { layout: doc, permalink: /changelog.html, nav_order: 5 }
 
 exclude:
   - workplans
